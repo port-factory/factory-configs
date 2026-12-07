@@ -18,6 +18,7 @@ defaults:
 service_accounts:
   factory-agent@serviceaccounts.getport.io:
     title: Factory agent
+    role: Admin # default is Member (use a shared permissions file to grant _factory_work_item update rights instead)
 
 agents:
   factory-feature-planner:

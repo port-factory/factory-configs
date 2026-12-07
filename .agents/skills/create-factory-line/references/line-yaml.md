@@ -9,8 +9,10 @@ Top-level keys:
 | `defaults` | `model` for new agents, default `environment` for Claude stages |
 | `environments` | Anthropic environments by name. `{}` = cloud, unrestricted networking. `config` is passed to Anthropic (e.g. `packages`) |
 | `agents` | Anthropic agents by name: `system_prompt`, `model`, `description`, `skills`, `port_mcp` (default true: adds Port MCP, always allowed), `config` (passed to Anthropic: `mcp_servers`, `tools`, ...) |
-| `service_accounts` | Service accounts by email (`...@serviceaccounts.getport.io`): `title`, `role` (default `Admin`). Execution identities are created even if not listed here |
+| `service_accounts` | Service accounts by email (`...@serviceaccounts.getport.io`): `title`, `role` (default `Member`; set `role: Admin` or grant `_factory_work_item` update permissions in a shared `permissions` file so the account can report). Execution identities are created even if not listed here |
 | `workflows` | Port workflows for `custom_workflow` stages, created or replaced before the line |
+| `blueprints` | Org-wide blueprints (shared files without a `line` only), created or replaced before workflows |
+| `permissions` | Org-wide blueprint permissions (shared files without a `line` only), e.g. granting service accounts access to `_factory_work_item` |
 | `intake` | Jira issues filed as work items (`type: jira`, `query` jq, optional `jql`) |
 | `line` | `identifier`, `title`, `description`, `team` (list of `_team` identifiers), `stages` |
 
@@ -62,7 +64,6 @@ Top-level keys:
       rules:
         - { property: $identifier, operator: '=', value: '{{ .workItem.requestedBy }}' }
   reject_to: fix                        # a stage identifier, or cancel; default: the same stage
-```
 
 # Wait for an entity (e.g. the PR), pass or send back automatically. Output only; no form.
 # pass_when and each reject_when query are Port queries over the entity; reason and progress are text with {{ jq }}.

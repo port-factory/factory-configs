@@ -23,7 +23,7 @@ Start from `references/example-ui-bugs-line.yaml` and change only what's specifi
 Rules that prevent failed installs and stuck items:
 
 - **`team` takes `_team` identifiers, not names**: `default_team`, not `default-team`. Check with `GET /v1/blueprints/_team/entities`.
-- **Every Claude stage needs `executor_settings.execution_identity`** (a service account). Without it the agent can't call Port MCP, can't report, and the stage times out. The CLI creates missing service accounts (`service_accounts:` sets title/role; default role Admin).
+- **Every Claude stage needs `executor_settings.execution_identity`** (a service account). Without it the agent can't call Port MCP, can't report, and the stage times out. The CLI creates missing service accounts as `Member` by default (`service_accounts:` sets `title` and `role`). A `Member` cannot update work items until you either grant `_factory_work_item` update permissions in a shared `permissions` file or set `role: Admin` under `service_accounts:`.
 - **Every agent stage needs a `schema` checkpoint** that lists the artifacts the agent must report, with `format: markdown` or `format: url`.
 - **Instructions must end in a report.** Tell the agent to always call `report_work_item` (success, `needs_info` with a question, or `failed` with `retry: true` for environment errors) and never end without it.
 - **Screenshots on the work item**: tell the agent to upload with Port MCP `create_markdown_image_upload` → run the returned `curlCommand` → `finalize_markdown_image_upload`, then put the returned markdown image in a markdown artifact and append it to the work item description in the same report. Images render only inside Port.
@@ -35,7 +35,7 @@ Rules that prevent failed installs and stuck items:
 
 ## 3. Install
 
-Install the Port factory CLI (`factory-cli`), then:
+Install the Port factory CLI ([`factory-cli`](https://github.com/port-labs/factory-cli)), then:
 
 ```bash
 set -a; source .env; set +a        # not `node --env-file`: it won't override an ANTHROPIC_API_KEY already in your shell
