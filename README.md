@@ -1,4 +1,4 @@
-# factory-port
+# factory-configs
 
 Build your own **Port software factory line**: an agent reproduces a bug and saves a screenshot on the work item through Port MCP, another agent fixes it, puts before/after screenshots on the work item and opens a PR, and once the PR is approved and green the line moves on and merges it by itself. Requested changes send it back to the fix agent with the reviewer's comment.
 
@@ -25,7 +25,7 @@ Clone this repo (or copy the skill folder into your own repo) and ask your codin
 1. A Port org with the software factory enabled (contact Port), and Port's GitHub app installed with **Contents: read and write**.
 2. A `.env` with `PORT_CLIENT_ID`, `PORT_CLIENT_SECRET`, `PORT_REGION`, `ANTHROPIC_API_KEY`.
 3. Copy `examples/ui-bugs-line.yaml` and change the repo URL, team, names and GitHub token secret.
-4. Install the Port factory CLI (`factory-cli`), then:
+4. Install the Port factory CLI ([`factory-cli`](https://github.com/port-labs/factory-cli)), then:
 
    ```bash
    set -a; source .env; set +a
